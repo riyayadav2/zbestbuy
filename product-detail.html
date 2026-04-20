@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Product Detail - ZBestBuy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--sky:#0ea5e9;
+--ink:#0f172a;
+--mist:#f1f5f9;
+--border:#e2e8f0;
+--white:#fff;
+--radius:18px;
+}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:var(--mist);
+color:var(--ink);
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--sky);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-logo span {
+  color: var(--ink);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--sky);
+}
+
+.btn-cart {
+  background: var(--sky);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 22px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: background .2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-cart:hover {
+  background: var(--ink);
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:50px 40px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+}
+
+.product-image{
+background:white;
+border-radius:var(--radius);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:9rem;
+min-height:520px;
+}
+
+.product-info{
+background:white;
+padding:40px;
+border-radius:var(--radius);
+}
+
+.category{
+color:var(--sky);
+font-weight:700;
+text-transform:uppercase;
+font-size:.8rem;
+margin-bottom:10px;
+}
+
+h1{
+font-family:'Syne',sans-serif;
+font-size:2.5rem;
+margin-bottom:18px;
+}
+
+.rating{
+margin-bottom:18px;
+font-size:1rem;
+}
+
+.price{
+font-size:2rem;
+font-weight:800;
+margin-bottom:20px;
+}
+
+.old-price{
+text-decoration:line-through;
+color:#94a3b8;
+font-size:1.2rem;
+margin-left:10px;
+}
+
+.desc{
+line-height:1.8;
+margin-bottom:30px;
+color:#334155;
+}
+
+.specs{
+margin-bottom:30px;
+}
+
+.specs li{
+margin-bottom:10px;
+}
+
+label{
+display:block;
+font-weight:700;
+margin-bottom:8px;
+}
+
+select{
+width:100%;
+padding:12px;
+border:1px solid var(--border);
+border-radius:10px;
+margin-bottom:24px;
+}
+
+.buttons{
+display:flex;
+gap:14px;
+}
+
+button{
+border:none;
+padding:14px 24px;
+border-radius:10px;
+font-weight:700;
+cursor:pointer;
+}
+
+.buy{
+background:var(--sky);
+color:white;
+}
+
+.cart{
+background:#e0f2fe;
+color:var(--sky);
+}
+
+.back{
+display:inline-block;
+margin-top:25px;
+text-decoration:none;
+color:var(--sky);
+font-weight:700;
+}
+
+@media(max-width:900px){
+.container{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">🛒 ZBest<span>Buy</span></a>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="about.html" class="active">About Us</a></li>
+  </ul>
+
+  <div>
+    <a href="#" class="btn-cart">🛒 Cart (0)</a>
+  </div>
+</nav>
+<div class="container">
+
+<div class="product-image" id="productEmoji"></div>
+
+<div class="product-info">
+<div class="category" id="category"></div>
+
+<h1 id="name"></h1>
+
+<div class="rating" id="rating"></div>
+
+<div class="price">
+<span id="price"></span>
+<span class="old-price" id="oldPrice"></span>
+</div>
+
+<p class="desc" id="description"></p>
+
+<ul class="specs" id="specs"></ul>
+
+<label>Select Option</label>
+<select>
+<option>Standard</option>
+<option>Premium</option>
+<option>Extended Warranty</option>
+</select>
+
+<div class="buttons">
+<button class="buy">Buy Now</button>
+<button class="cart">Add to Cart</button>
+</div>
+
+<a href="products.html" class="back">← Back to Products</a>
+
+</div>
+
+</div>
+
+<script>
+
+const products = {
+
+1:{
+emoji:"🎧",
+category:"Audio",
+name:"CloudAudio Pro Headphones",
+rating:"★★★★★ 4.9 (2.4k reviews)",
+price:"$89.99",
+oldPrice:"$129.99",
+description:"Premium wireless headphones with active noise cancellation, immersive sound, and 40-hour battery.",
+specs:[
+"Bluetooth 5.3",
+"40-hour battery",
+"Active Noise Cancellation",
+"USB-C Fast Charging"
+]
+},
+
+2:{
+emoji:"⌚",
+category:"Wearables",
+name:"ZBB Watch Series 3",
+rating:"★★★★★ 4.8 (1.1k reviews)",
+price:"$149.99",
+oldPrice:"$199.99",
+description:"Smartwatch with health tracking, GPS, sleep analysis and water resistance.",
+specs:[
+"GPS Tracking",
+"Heart Rate + SpO2",
+"5-Day Battery",
+"IP68 Water Resistant"
+]
+},
+
+3:{
+emoji:"🔋",
+category:"Accessories",
+name:"TurboCharge 20K Power Bank",
+rating:"★★★★★ 4.7",
+price:"$39.99",
+oldPrice:"$59.99",
+description:"High-capacity fast charging power bank for travel and everyday use.",
+specs:[
+"20,000mAh",
+"65W Fast Charge",
+"Dual USB-A",
+"USB-C PD"
+]
+},
+
+4:{
+emoji:"💡",
+category:"Smart Home",
+name:"ZBB Smart Bulb 4-Pack",
+rating:"★★★★☆ 4.5",
+price:"$29.99",
+oldPrice:"",
+description:"Smart LED bulbs with voice control, automation schedules, and 16 million colors.",
+specs:[
+"Works with Alexa",
+"Google Home Compatible",
+"16M Colors",
+"Scheduling Automation"
+]
+},
+
+5:{
+emoji:"🎵",
+category:"Audio",
+name:"CloudBuds Wireless Earbuds",
+rating:"★★★★★ 4.6",
+price:"$49.99",
+oldPrice:"$79.99",
+description:"True wireless earbuds with immersive sound, touch controls, and sweat resistance.",
+specs:[
+"8 Hour Playback",
+"24Hr Charging Case",
+"IPX5 Water Resistant",
+"Touch Controls"
+]
+},
+
+6:{
+emoji:"🖱️",
+category:"Accessories",
+name:"Precision Wireless Mouse",
+rating:"★★★★☆ 4.4",
+price:"$19.99",
+oldPrice:"",
+description:"Ergonomic wireless mouse with silent clicks and long battery life.",
+specs:[
+"Silent Click Technology",
+"12 Month Battery",
+"Ergonomic Design",
+"Plug-and-Play USB"
+]
+},
+
+7:{
+emoji:"👟",
+category:"Wearables",
+name:"StepTrack Fitness Band",
+rating:"★★★★★ 4.7",
+price:"$79.99",
+oldPrice:"$99.99",
+description:"Advanced fitness tracker with AMOLED display, sport modes, and stress monitoring.",
+specs:[
+"14 Day Battery",
+"20 Sport Modes",
+"AMOLED Display",
+"Stress Tracking"
+]
+},
+
+8:{
+emoji:"📡",
+category:"Smart Home",
+name:"ZBB Smart Plug (2-Pack)",
+rating:"★★★★★ 4.8",
+price:"$59.99",
+oldPrice:"",
+description:"Smart plugs with energy monitoring, timer schedules, and remote control.",
+specs:[
+"Energy Monitoring",
+"Voice Control",
+"Timer Scheduling",
+"No Hub Required"
+]
+},
+
+9:{
+emoji:"⌨️",
+category:"Accessories",
+name:"Compact Mechanical Keyboard",
+rating:"★★★★☆ 4.3",
+price:"$34.99",
+oldPrice:"$49.99",
+description:"Compact RGB mechanical keyboard with tactile switches and detachable USB-C.",
+specs:[
+"TKL Layout",
+"Blue Switches",
+"RGB Lighting",
+"USB-C Cable"
+]
+},
+
+10:{
+emoji:"🔊",
+category:"Audio",
+name:"MiniBlast Portable Speaker",
+rating:"★★★★☆ 4.2",
+price:"$24.99",
+oldPrice:"",
+description:"Portable Bluetooth speaker with waterproofing and 360-degree sound.",
+specs:[
+"12 Hour Battery",
+"360 Sound",
+"IP67 Waterproof",
+"Built-In Mic"
+]
+},
+
+11:{
+emoji:"📷",
+category:"Smart Home",
+name:"CloudCam Indoor Security Camera",
+rating:"★★★★★ 4.6",
+price:"$44.99",
+oldPrice:"",
+description:"Indoor security camera with motion alerts, night vision and two-way audio.",
+specs:[
+"1080p Video",
+"Night Vision",
+"Motion Detection",
+"30 Day Cloud Storage"
+]
+},
+
+12:{
+emoji:"🔌",
+category:"Accessories",
+name:"USB-C Braided Cable 3-Pack",
+rating:"★★★★☆ 4.1",
+price:"$14.99",
+oldPrice:"",
+description:"Durable fast charging braided USB-C cable set compatible with multiple devices.",
+specs:[
+"3 Pack",
+"6ft Length",
+"60W Fast Charge",
+"Nylon Braided"
+]
+}
+
+};
+
+const id = new URLSearchParams(window.location.search).get("id") || 1;
+
+const p = products[id] || products[1];
+
+document.getElementById("productEmoji").innerHTML = p.emoji;
+document.getElementById("category").innerHTML = p.category;
+document.getElementById("name").innerHTML = p.name;
+document.getElementById("rating").innerHTML = p.rating;
+document.getElementById("price").innerHTML = p.price;
+document.getElementById("oldPrice").innerHTML = p.oldPrice;
+document.getElementById("description").innerHTML = p.description;
+
+document.getElementById("specs").innerHTML =
+p.specs.map(s=>`<li>• ${s}</li>`).join("");
+
+</script>
+
+</body>
+</html>
